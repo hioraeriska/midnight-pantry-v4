@@ -13,8 +13,9 @@ Swap: black beans same weight; no egg = 60g tuna, 1 min; no honey = 5g sugar.
 Pro tip: leave rice alone. Hidden crust is the dish; stirring makes porridge.
 `;
 
-if (!card.endsWith("\n") || card.length < 600 || card.length > 950) {
-  throw new Error("recipe card outside the 600-950 byte window");
+const cardBytes = Buffer.byteLength(card, "utf8");
+if (!card.endsWith("\n") || cardBytes < 600 || cardBytes > 950) {
+  throw new Error(`recipe card ${cardBytes}B outside the 600-950 byte window`);
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
